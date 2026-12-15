@@ -29,7 +29,7 @@
 
 ## ◈ O QUE É O FIX-PRINTER?
 
-**FIX-PRINTER** é um console de reparo para impressoras **Epson**, com a estética do universo **Cyberpunk 2077 / Edgerunners** e a mesma linha visual do meu outro projeto o  **[CYBERDECK](https://github.com/Dante3147/CYBER-DECK)**. Ele reúne diagnóstico, limpeza de cabeça, relatório de estado, monitoramento de erros e reset de almofadas de resíduo em **um único lugar**, para o Windows, o Linux e o celular Android.
+**FIX-PRINTER** é um console de reparo para impressoras **Epson**, com a estética do universo **Cyberpunk 2077 / Edgerunners** e a mesma linha visual do meu outro projeto o  **[CYBER-DECK](https://github.com/Dante3147/CYBER-DECK)**. Ele reúne diagnóstico, limpeza de cabeça, relatório de estado, monitoramento de erros e reset de almofadas de resíduo em **um único lugar**, para o Windows, o Linux e o celular Android.
 
 O trabalho pesado de falar com a impressora é feito pelo motor **EWR (Epson-Waste-Reset)**, de RxNaison (Apache 2.0). O FIX-PRINTER organiza a leitura, explica cada erro (onde está, causa e solução) e chama os comandos certos.
 
