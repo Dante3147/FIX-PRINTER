@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIX-PRINTER // QR DA IMPRESSORA</title>
+<style>
+  
+
+  :root {
+    --corpo-name: 'ARASAKA CORP';
+    --corpo-pri: #b81428;
+    --corpo-pri-light: #d6243c;
+    --corpo-sec: #dcdcdc;
+    --corpo-bg: #060608;
+    --corpo-panel: #0d0d12;
+    --corpo-border: #73101d;
+    --corpo-border-subtle: rgba(184, 20, 40, 0.35);
+    --corpo-glow: rgba(184, 20, 40, 0.18);
+    --corpo-badge: #1a080c;
+  }
+
+  body.theme-neutro {
+    --corpo-name: 'FIX-PRINTER';
+    --corpo-pri: #9aa0a6;
+    --corpo-pri-light: #c4c8cc;
+    --corpo-sec: #dcdcdc;
+    --corpo-bg: #0b0d0f;
+    --corpo-panel: #121518;
+    --corpo-border: #3a3f45;
+    --corpo-border-subtle: rgba(154, 160, 166, 0.30);
+    --corpo-glow: rgba(154, 160, 166, 0.08);
+    --corpo-badge: #181b1f;
+  }
+
+  body.theme-arasaka {
+    --corpo-name: 'ARASAKA CORP';
+    --corpo-pri: #b81428;
+    --corpo-pri-light: #d6243c;
+    --corpo-sec: #dcdcdc;
+    --corpo-bg: #060608;
+    --corpo-panel: #0d0d12;
+    --corpo-border: #73101d;
+    --corpo-border-subtle: rgba(184, 20, 40, 0.35);
+    --corpo-glow: rgba(184, 20, 40, 0.18);
+    --corpo-badge: #1a080c;
+  }
+
+  body.theme-trauma {
+    --corpo-name: 'TRAUMA TEAM INTL';
+    --corpo-pri: #00bf66;
+    --corpo-pri-light: #00ff88;
+    --corpo-sec: #ffffff;
+    --corpo-bg: #020b06;
+    --corpo-panel: #06160e;
+    --corpo-border: #055e34;
+    --corpo-border-subtle: rgba(0, 191, 102, 0.35);
+    --corpo-glow: rgba(0, 191, 102, 0.18);
+    --corpo-badge: #032012;
+  }
+
+  body.theme-militech {
+    --corpo-name: 'MILITECH ARMAMENTS';
+    --corpo-pri: #d4c208;
+    --corpo-pri-light: #fcee0a;
+    --corpo-sec: #dcdcdc;
+    --corpo-bg: #080805;
+    --corpo-panel: #14130b;
+    --corpo-border: #696005;
+    --corpo-border-subtle: rgba(212, 194, 8, 0.35);
+    --corpo-glow: rgba(212, 194, 8, 0.18);
+    --corpo-badge: #201e05;
+  }
+
+  body.theme-kangtao {
+    --corpo-name: 'KANG TAO SMART-TECH';
+    --corpo-pri: #00b4cc;
+    --corpo-pri-light: #00f0ff;
+    --corpo-sec: #00ffaa;
+    --corpo-bg: #020a0e;
+    --corpo-panel: #04141c;
+    --corpo-border: #035361;
+    --corpo-border-subtle: rgba(0, 180, 204, 0.35);
+    --corpo-glow: rgba(0, 180, 204, 0.18);
+    --corpo-badge: #021f2b;
+  }
+
+  body.theme-netwatch {
+    --corpo-name: 'NETWATCH BLACKWALL';
+    --corpo-pri: #c90064;
+    --corpo-pri-light: #ff007f;
+    --corpo-sec: #b537ff;
+    --corpo-bg: #08000b;
+    --corpo-panel: #13001b;
+    --corpo-border: #660033;
+    --corpo-border-subtle: rgba(201, 0, 100, 0.35);
+    --corpo-glow: rgba(201, 0, 100, 0.18);
+    --corpo-badge: #22002d;
+  }
+
+  body.theme-afterlife {
+    --corpo-name: 'AFTERLIFE EDGERUNNERS';
+    --corpo-pri: #ccb800;
+    --corpo-pri-light: #ffe600;
+    --corpo-sec: #00ffcc;
+    --corpo-bg: #08090c;
+    --corpo-panel: #10121a;
+    --corpo-border: #635a02;
+    --corpo-border-subtle: rgba(204, 184, 0, 0.35);
+    --corpo-glow: rgba(204, 184, 0, 0.18);
+    --corpo-badge: #211d04;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--corpo-bg);
+    color: #cfd6df;
+    font-family: 'Share Tech Mono', 'Consolas', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image: 
+      radial-gradient(ellipse at center, var(--corpo-glow) 0%, transparent 70%),
+      linear-gradient(rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.75) 100%);
+  }
+
+  .scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+    background-size: 100% 3px;
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  .hud-frame {
+    background: var(--corpo-panel);
+    border: 1px solid var(--corpo-border);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.7), 0 0 16px var(--corpo-glow), inset 0 0 30px rgba(0, 0, 0, 0.9);
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    padding: 22px 26px;
+    border-radius: 4px;
+    z-index: 5;
+  }
+
+  .hud-corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+  }
+  .hud-corner.tl { top: -2px; left: -2px; border-top: 2px solid var(--corpo-pri); border-left: 2px solid var(--corpo-pri); }
+  .hud-corner.tr { top: -2px; right: -2px; border-top: 2px solid var(--corpo-pri); border-right: 2px solid var(--corpo-pri); }
+  .hud-corner.bl { bottom: -2px; left: -2px; border-bottom: 2px solid var(--corpo-pri); border-left: 2px solid var(--corpo-pri); }
+  .hud-corner.br { bottom: -2px; right: -2px; border-bottom: 2px solid var(--corpo-pri); border-right: 2px solid var(--corpo-pri); }
+
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    color: #777;
+  }
+
+  .hud-brand {
+    color: var(--corpo-pri-light);
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  .hud-status {
+    color: #88929b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+  }
+
+  .status-led {
+    width: 6px;
+    height: 6px;
+    background: var(--corpo-pri);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--corpo-pri);
+    animation: blink 1.6s infinite ease-in-out;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.25; }
+  }
+
+  h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--corpo-pri-light);
+    text-shadow: 0 0 10px var(--corpo-glow);
+    margin-bottom: 3px;
+    text-align: center;
+  }
+
+  .subtitle {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    letter-spacing: 1.8px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .quote-bar {
+    background: rgba(0, 0, 0, 0.45);
+    border-left: 2px solid var(--corpo-pri);
+    padding: 6px 12px;
+    font-size: 11px;
+    color: #aaa;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .qr-scanner-wrap {
+    position: relative;
+    width: 312px;
+    height: 312px;
+    margin: 10px auto 16px auto;
+    background: #ffffff;
+    border: 1px solid var(--corpo-border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 10px var(--corpo-glow);
+    display: block;
+    padding: 26px;
+    box-sizing: border-box;
+    border-radius: 4px;
+    z-index: 10;
+  }
+
+  .qr-reticle {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+  .qr-reticle.tl { top: -8px; left: -8px; border-top: 2px solid var(--corpo-pri); border-left: 2px solid var(--corpo-pri); }
+  .qr-reticle.tr { top: -8px; right: -8px; border-top: 2px solid var(--corpo-pri); border-right: 2px solid var(--corpo-pri); }
+  .qr-reticle.bl { bottom: -8px; left: -8px; border-bottom: 2px solid var(--corpo-pri); border-left: 2px solid var(--corpo-pri); }
+  .qr-reticle.br { bottom: -8px; right: -8px; border-bottom: 2px solid var(--corpo-pri); border-right: 2px solid var(--corpo-pri); }
+
+  #qrcode {
+    width: 260px;
+    height: 260px;
+    display: block;
+    margin: 0 auto;
+    background: #ffffff;
+    position: relative;
+  }
+
+  /* CRITICAL: Force canvas hidden so only the <img> created by QRCode is shown */
+  #qrcode canvas {
+    display: none !important;
+  }
+
+  #qrcode img {
+    width: 260px !important;
+    height: 260px !important;
+    max-width: 260px !important;
+    max-height: 260px !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+    image-rendering: pixelated;
+  }
+
+  .telemetry-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .telemetry-card {
+    background: var(--corpo-badge);
+    border: 1px solid var(--corpo-border);
+    padding: 8px 12px;
+    border-radius: 3px;
+  }
+
+  .telemetry-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .telemetry-val {
+    font-size: 14px;
+    font-weight: bold;
+    color: #e5e5e5;
+    letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--corpo-border);
+    color: var(--corpo-pri-light);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    padding: 2px 7px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: var(--corpo-pri);
+    color: #fff;
+  }
+
+  .directive-box {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 3px solid var(--corpo-pri);
+    padding: 12px 15px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #aaa;
+    margin-bottom: 12px;
+    border-radius: 2px;
+  }
+
+  .directive-header {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--corpo-pri-light);
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .step-num {
+    color: var(--corpo-pri-light);
+    font-weight: bold;
+  }
+
+  .highlight {
+    color: #e0e0e0;
+    font-weight: bold;
+  }
+
+  .hud-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 8px;
+    font-size: 9px;
+    color: #555;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .actions { display:flex; gap:10px; justify-content:center; margin-bottom:14px; }
+  .actions .copy-btn { font-size:11px; padding:6px 14px; }
+  .label-print { display:none; }
+  @media print {
+    body { background:#fff !important; padding:0; }
+    .scanlines, .quote-bar, .directive-box, .actions, .hud-footer, .hud-top { display:none !important; }
+    .hud-frame { box-shadow:none; border:2px solid #000; background:#fff; max-width:320px; }
+    h1, .subtitle, .telemetry-label, .telemetry-val { color:#000 !important; text-shadow:none; }
+    .telemetry-card { background:#fff; border:1px solid #000; }
+    .label-print { display:block; text-align:center; color:#000; font-size:10px; margin-top:6px; }
+  }
+</style>
+</head>
+<body class="theme-{{CORP}}">
+<div class="scanlines"></div>
+
+<div class="hud-frame">
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+
+  <div class="hud-top">
+    <div class="hud-brand">{{BRAND}}</div>
+    <div class="hud-status">
+      <div class="status-led"></div>
+      <span>OPTICAL SCAN READY</span>
+    </div>
+  </div>
+
+  <h1>FIX-PRINTER // LINK SEM FIO</h1>
+  <div class="subtitle">MATRIZ QR DA IMPRESSORA // GERENCIE PELO CELULAR</div>
+
+  <div class="quote-bar">{{QUOTE}}</div>
+
+  <div class="qr-scanner-wrap">
+    <div class="qr-reticle tl"></div>
+    <div class="qr-reticle tr"></div>
+    <div class="qr-reticle bl"></div>
+    <div class="qr-reticle br"></div>
+    <div id="qrcode"></div>
+  </div>
+
+  <div class="telemetry-row">
+    <div class="telemetry-card">
+      <div class="telemetry-label">// IMPRESSORA</div>
+      <div class="telemetry-val"><span>{{MODEL}}</span></div>
+    </div>
+    <div class="telemetry-card">
+      <div class="telemetry-label">// IP NA REDE</div>
+      <div class="telemetry-val">
+        <span id="ipVal">{{IP}}</span>
+        <button class="copy-btn" onclick="copyIp()" id="copyBtn">COPIAR</button>
+      </div>
+    </div>
+  </div>
+  <div class="label-print">FIX-PRINTER // app opcao 2.Q</div>
+
+  <div class="actions">
+    <button class="copy-btn" onclick="window.print()">IMPRIMIR ETIQUETA</button>
+  </div>
+
+  <div class="directive-box">
+    <div class="directive-header">DIRETIVA TATICA NO SMARTPHONE:</div>
+    <div><span class="step-num">[01]</span> Conecte o celular na <span class="highlight">MESMA REDE WI-FI</span> da impressora{{WIFI}}.</div>
+    <div><span class="step-num">[02]</span> Abra o app <span class="highlight">FIX-PRINTER</span>.</div>
+    <div><span class="step-num">[03]</span> Toque em <span class="highlight">2.Q Escanear QR code da impressora</span>.</div>
+    <div><span class="step-num">[04]</span> Aponte a camera para a matriz QR acima. O app conecta pela rede, sem cabo.</div>
+    <div><span class="step-num">[05]</span> Opcional: <span class="highlight">IMPRIMIR ETIQUETA</span> e colar na impressora para as proximas vezes.</div>
+  </div>
+
+  <div class="hud-footer">
+    <span>FIX-PRINTER // NIGHT CITY EDITION</span>
+    <span>GERADO {{DATE}}</span>
+  </div>
+</div>
+
+<script>
+{{QRLIB}}
+
+var qrText = "{{PAYLOAD}}";
+if (typeof QRCode !== 'undefined') {
+  new QRCode(document.getElementById('qrcode'), {
+    text: qrText, width: 260, height: 260,
+    colorDark: '#000000', colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.M
+  });
+}
+
+function copyIp() {
+  var ip = document.getElementById('ipVal').innerText.trim();
+  var btn = document.getElementById('copyBtn');
+  function ok() { btn.innerText = 'COPIADO!'; setTimeout(function () { btn.innerText = 'COPIAR'; }, 2000); }
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(ip).then(ok); return; }
+  var t = document.createElement('textarea'); t.value = ip; t.style.position = 'fixed'; t.style.left = '-9999px';
+  document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) {} document.body.removeChild(t);
+}
+</script>
+</body>
+</html>

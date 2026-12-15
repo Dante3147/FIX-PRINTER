@@ -1,0 +1,15 @@
+FIX-PRINTER (aplicativo Android)
+
+O motor de impressao usado por este aplicativo e o nucleo do projeto
+EWR - Epson Waste Reset, de RxNaison:
+  https://github.com/RxNaison/Epson-Waste-Reset
+  Licenca: Apache License 2.0 (copia em https://github.com/RxNaison/Epson-Waste-Reset/blob/main/LICENSE)
+
+O codigo do EWR nao e copiado para este repositorio: o build o baixa no commit
+ba02f8f (ver .github/workflows/build-apk.yml). Este aplicativo, a ponte JNI
+(app/src/main/cpp/fixprinter_jni.cpp) e a interface sao obra independente.
+
+Fontes da interface (app/src/main/res/font), SIL Open Font License 1.1
+(textos completos em licenses/):
+  Share Tech Mono - Copyright (c) 2012, Carrois Type Design, Ralph du Carrois
+  Rajdhani Bold   - Copyright (c) 2014, Indian Type Foundry

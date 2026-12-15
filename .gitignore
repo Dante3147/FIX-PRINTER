@@ -1,0 +1,44 @@
+# ==========================================================================
+# O QUE NAO SOBE PARA O GITHUB
+# O repositorio publica so os scripts (Windows e Linux), o version.json e a
+# documentacao. O aplicativo Android e o motor EWR ficam de fora; quem usa
+# o FIX-PRINTER recebe as atualizacoes do repositorio, nao o pacote completo.
+# ==========================================================================
+
+# ---- Aplicativo Android (codigo, build e APK) ------------------------------
+app/
+gradle/
+gradlew
+gradlew.bat
+build.gradle.kts
+settings.gradle.kts
+gradle.properties
+local.properties
+GERAR-APK.bat
+COMO-GERAR-APK.md
+.github/
+*.apk
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+
+# ---- Motor EWR (Epson-Waste-Reset). Nao sobe; o FIX-PRINTER baixa do repositorio oficial
+third_party/
+EWR/
+ewr.exe
+
+# ---- Dados pessoais, relatorios de impressoras e versoes antigas -------------
+relatorios/
+_backup/
+_novo/
+backup-v1.1/
+modo-neutro.txt
+
+# ---- Cache e sistema ----------------------------------------------------------
+__pycache__/
+*.pyc
+*.log
+*.zip
+.DS_Store

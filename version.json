@@ -1,0 +1,24 @@
+{
+  "app": "FIX-PRINTER",
+  "version": "2.0.0",
+  "release_date": "2026-12-10",
+  "repo": "Dante3147/FIX-PRINTER",
+  "branch": "main",
+  "apk_url": "https://github.com/Dante3147/FIX-PRINTER/releases/latest/download/FIX-PRINTER.apk",
+  "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-10",
+      "changes": [
+        "NOVO: verificacao de versao e atualizacao automatica ao abrir (Windows .bat, Linux e app), com a lista do que mudou",
+        "NOVO: opcao 23 (PC) / 23 (app) para checar a versao e ver o que mudou; no app, a opcao 24 baixa o APK novo",
+        "NOVO: opcao 22 - aguarda a impressora LIGAR e mostra o erro na primeira resposta (onde, causa e solucao)",
+        "CORRIGIDO: relatorio completo (opcao 19) abria o motor EWR em vez do relatorio",
+        "CORRIGIDO: manutencao da cabeca (opcao 10) abria o monitor em vez do menu de limpeza por modelo",
+        "CORRIGIDO: impressora desligada aparecia como BOA; agora o monitor avisa quando ela para de responder e quando volta",
+        "Catalogo de erros: 12 codigos novos (tampa, cortador, bateria, enchimento de tinta, caixa de manutencao, driver e outros)",
+        "App: versao mostrada no rodape; efeito de terminal (daemons) no lugar do rodape antigo"
+      ]
+    }
+  ]
+}
