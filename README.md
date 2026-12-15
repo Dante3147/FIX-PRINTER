@@ -213,7 +213,7 @@ FIX-PRINTER/
 
 - **Motor EWR (Epson-Waste-Reset):** RxNaison, Apache 2.0. Não é copiado para este repositório: é baixado da origem oficial. Veja `NOTICE`.
 - **Fontes da interface:** Share Tech Mono e Rajdhani, SIL Open Font License 1.1 (pasta `licenses/`).
-- **Visual:** inspirado no CYBER-DECK, do mesmo autor.
+- **Visual:** inspirado no [CYBER-DECK](https://github.com/Dante3147/CYBER-DECK), do mesmo autor.
 
 - **Criador:** Adonis Peixoto (Dante3147)
 - **Discord:** `dante_3147`
